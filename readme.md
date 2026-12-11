@@ -61,6 +61,8 @@ GO
 ```sh
 sqlcmd -S localhost -E -C -Q "RESTORE DATABASE [MORA_INTEGGRE20260801_21-00] FROM DISK='C:\Backup\MORA_INTEGGRE20260801_21-00_extraido\MORA_INTEGGRE20260801_21-00.bak' WITH REPLACE, MOVE 'MORA_INTEGGRE' TO 'C:\Backup\MORA_INTEGGRE.mdf', MOVE 'MORA_INTEGGRE_log' TO 'C:\Backup\MORA_INTEGGRE_log.ldf'"
 ```
+
+
 ## Pushear a mi repositorio
 
 ```sh
@@ -69,4 +71,16 @@ git -c http.sslVerify=false push origin main
 
 ```sh
 dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+```
+
+## Adicion de base de datos sql lite
+
+## Adicion de DPAPI para el cifrado reversible para las claves de DB y clave de cifrado
+```sh
+dotnet add package System.Security.Cryptography.ProtectedData --version 8.0.0
+```
+
+## Paquete de Servicio de Windows (.NET 8)
+```sh
+dotnet add package Microsoft.Extensions.Hosting.WindowsServices --version 8.0.0
 ```
